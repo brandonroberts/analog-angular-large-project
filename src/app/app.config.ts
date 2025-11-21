@@ -3,21 +3,16 @@ import {
   withFetch,
   withInterceptors,
 } from '@angular/common/http';
-import {
-  ApplicationConfig,
-  provideBrowserGlobalErrorListeners,
-} from '@angular/core';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { provideFileRouter, requestContextInterceptor } from '@analogjs/router';
+import { ApplicationConfig } from '@angular/core';
+import { provideFileRouter, requestContextInterceptor, withExtraRoutes } from '@analogjs/router';
+import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideFileRouter(),
+    provideFileRouter(withExtraRoutes(routes)),
     provideHttpClient(
       withFetch(),
       withInterceptors([requestContextInterceptor])
     ),
-    provideClientHydration(withEventReplay()),
   ],
 };
