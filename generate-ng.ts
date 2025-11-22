@@ -16,17 +16,74 @@ function generate(page: number, total: number) {
 
   // Generate {n} components
   for (let i = 1; i <= total; i++) {
+    const children = randomBetween(5, 10);
+    for (let j = 1; j <= children; j++) {
+
+
+      const componentContent = `
+    import { Component, signal } from '@angular/core';
+
+      @Component({
+        selector: 'benchmark-ng-${i}-child-${j}',
+        template: \`<div class="benchmark-component">
+        <h3>Component ${i}-${j}</h3>
+        <button type="button" (click)="increment${i}()">
+          Count {{ count${i}() }}
+        </button>
+      </div>\`,
+      styles: \`
+      .benchmark-component {
+        padding: 1rem;
+        border: 1px solid #ccc;
+        margin: 0.5rem;
+        border-radius: 4px;
+      }
+      \`,
+        standalone: true,
+      })
+      export class BenchmarkNg${i}Child${j} {
+        count${i} = signal(0);
+    
+        increment${i}() {
+          this.count${i}.update((count) => count + 1);
+        }
+      }`;
+
+      fs.writeFileSync(
+        path.join(componentsDir, `benchmark-${i}-child-${j}.component.ts`),
+        componentContent
+      );
+    }
+
+
     const componentContent = `
   import { Component, signal } from '@angular/core';
+
+  ${Array.from({ length: children }, (_, j) => j + 1)
+      .map(
+        (j) =>
+          `import { BenchmarkNg${i}Child${j} } from './benchmark-${i}-child-${j}.component'`
+      )
+      .join(';\n')};  
   
     @Component({
+    imports: [
+      ${Array.from({ length: children }, (_, j) => j + 1)
+      .map((j) => `BenchmarkNg${i}Child${j}`)
+      .join(',\n')}
+    ],    
       selector: 'benchmark-ng-${i}',
       template: \`<div class="benchmark-component">
       <h3>Component ${i}</h3>
       <button type="button" (click)="increment${i}()">
         Count {{ count${i}() }}
       </button>
-    </div>\`,
+    </div>
+    
+    ${Array.from({ length: children }, (_, j) => j + 1)
+      .map((j) => `<benchmark-ng-${i}-child-${j} />`)
+      .join('\n      ')}
+    \`,
     styles: \`
     .benchmark-component {
       padding: 1rem;
@@ -111,9 +168,17 @@ function generateRoutesFile(pages: number) {
   console.log(`Generated routes page`);
 }
 
-const pages = 100;
+const pages = 50;
 for (let i = 1; i <= pages; i++) {
-  generate(i, 200);
+  generate(i, randomBetween(10, 50));
 }
 
 generateRoutesFile(pages);
+
+// Simple random number between two inputs (min, max)
+export function randomBetween(min: number, max: number): number {
+  if (min > max) {
+    [min, max] = [max, min];
+  }
+  return Math.ceil(Math.random() * (max - min) + min);
+}

@@ -49,6 +49,7 @@
     "tsx": "^4.19.2",
     "typescript": "~5.9.0",
     "vite": "npm:rolldown-vite@latest",
+    "vite-plugin-inspect": "^11.3.3",
     "vite-tsconfig-paths": "^4.2.0",
     "vitest": "^4.0.0"
   }
