@@ -1,0 +1,51 @@
+
+  import { Component, signal } from '@angular/core';
+
+  import { BenchmarkNg29Child1 } from './benchmark-29-child-1.component';
+import { BenchmarkNg29Child2 } from './benchmark-29-child-2.component';
+import { BenchmarkNg29Child3 } from './benchmark-29-child-3.component';
+import { BenchmarkNg29Child4 } from './benchmark-29-child-4.component';
+import { BenchmarkNg29Child5 } from './benchmark-29-child-5.component';
+import { BenchmarkNg29Child6 } from './benchmark-29-child-6.component';  
+  
+    @Component({
+    imports: [
+      BenchmarkNg29Child1,
+BenchmarkNg29Child2,
+BenchmarkNg29Child3,
+BenchmarkNg29Child4,
+BenchmarkNg29Child5,
+BenchmarkNg29Child6
+    ],    
+      selector: 'benchmark-ng-29',
+      template: `<div class="benchmark-component">
+      <h3>Component 29</h3>
+      <button type="button" (click)="increment29()">
+        Count {{ count29() }}
+      </button>
+    </div>
+    
+    <benchmark-ng-29-child-1 />
+      <benchmark-ng-29-child-2 />
+      <benchmark-ng-29-child-3 />
+      <benchmark-ng-29-child-4 />
+      <benchmark-ng-29-child-5 />
+      <benchmark-ng-29-child-6 />
+    `,
+    styles: `
+    .benchmark-component {
+      padding: 1rem;
+      border: 1px solid #ccc;
+      margin: 0.5rem;
+      border-radius: 4px;
+    }
+    `,
+      standalone: true,
+    })
+    export class BenchmarkNg29 {
+      count29 = signal(0);
+  
+      increment29() {
+        this.count29.update((count) => count + 1);
+      }
+    }

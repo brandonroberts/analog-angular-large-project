@@ -1,0 +1,65 @@
+
+  import { Component } from '@angular/core';
+  
+  
+  import { BenchmarkNg1 } from '../components/ng30/benchmark-1.component';
+import { BenchmarkNg2 } from '../components/ng30/benchmark-2.component';
+import { BenchmarkNg3 } from '../components/ng30/benchmark-3.component';
+import { BenchmarkNg4 } from '../components/ng30/benchmark-4.component';
+import { BenchmarkNg5 } from '../components/ng30/benchmark-5.component';
+import { BenchmarkNg6 } from '../components/ng30/benchmark-6.component';
+import { BenchmarkNg7 } from '../components/ng30/benchmark-7.component';
+import { BenchmarkNg8 } from '../components/ng30/benchmark-8.component';
+import { BenchmarkNg9 } from '../components/ng30/benchmark-9.component';
+import { BenchmarkNg10 } from '../components/ng30/benchmark-10.component';
+import { BenchmarkNg11 } from '../components/ng30/benchmark-11.component';
+import { BenchmarkNg12 } from '../components/ng30/benchmark-12.component';
+import { BenchmarkNg13 } from '../components/ng30/benchmark-13.component';
+import { BenchmarkNg14 } from '../components/ng30/benchmark-14.component';
+import { BenchmarkNg15 } from '../components/ng30/benchmark-15.component';
+import { BenchmarkNg16 } from '../components/ng30/benchmark-16.component';
+  
+  @Component({
+    imports: [
+      BenchmarkNg1,
+BenchmarkNg2,
+BenchmarkNg3,
+BenchmarkNg4,
+BenchmarkNg5,
+BenchmarkNg6,
+BenchmarkNg7,
+BenchmarkNg8,
+BenchmarkNg9,
+BenchmarkNg10,
+BenchmarkNg11,
+BenchmarkNg12,
+BenchmarkNg13,
+BenchmarkNg14,
+BenchmarkNg15,
+BenchmarkNg16
+    ],
+    template: `<div class="benchmark-container">
+      <h1>Benchmark Page</h1>
+      <div class="components-grid">
+        <benchmark-ng-1 />
+      <benchmark-ng-2 />
+      <benchmark-ng-3 />
+      <benchmark-ng-4 />
+      <benchmark-ng-5 />
+      <benchmark-ng-6 />
+      <benchmark-ng-7 />
+      <benchmark-ng-8 />
+      <benchmark-ng-9 />
+      <benchmark-ng-10 />
+      <benchmark-ng-11 />
+      <benchmark-ng-12 />
+      <benchmark-ng-13 />
+      <benchmark-ng-14 />
+      <benchmark-ng-15 />
+      <benchmark-ng-16 />
+      </div>
+    </div>
+  `
+    })
+  export default class BenchmarkPage {}
+  

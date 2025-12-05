@@ -46,7 +46,4 @@ Thumbs.db
 # Environment files
 .env*
 
-src/app/pages
-src/app/components
-src/app/app.routes.ts
 .vite-inspect

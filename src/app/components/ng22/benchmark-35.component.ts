@@ -1,0 +1,51 @@
+
+  import { Component, signal } from '@angular/core';
+
+  import { BenchmarkNg35Child1 } from './benchmark-35-child-1.component';
+import { BenchmarkNg35Child2 } from './benchmark-35-child-2.component';
+import { BenchmarkNg35Child3 } from './benchmark-35-child-3.component';
+import { BenchmarkNg35Child4 } from './benchmark-35-child-4.component';
+import { BenchmarkNg35Child5 } from './benchmark-35-child-5.component';
+import { BenchmarkNg35Child6 } from './benchmark-35-child-6.component';  
+  
+    @Component({
+    imports: [
+      BenchmarkNg35Child1,
+BenchmarkNg35Child2,
+BenchmarkNg35Child3,
+BenchmarkNg35Child4,
+BenchmarkNg35Child5,
+BenchmarkNg35Child6
+    ],    
+      selector: 'benchmark-ng-35',
+      template: `<div class="benchmark-component">
+      <h3>Component 35</h3>
+      <button type="button" (click)="increment35()">
+        Count {{ count35() }}
+      </button>
+    </div>
+    
+    <benchmark-ng-35-child-1 />
+      <benchmark-ng-35-child-2 />
+      <benchmark-ng-35-child-3 />
+      <benchmark-ng-35-child-4 />
+      <benchmark-ng-35-child-5 />
+      <benchmark-ng-35-child-6 />
+    `,
+    styles: `
+    .benchmark-component {
+      padding: 1rem;
+      border: 1px solid #ccc;
+      margin: 0.5rem;
+      border-radius: 4px;
+    }
+    `,
+      standalone: true,
+    })
+    export class BenchmarkNg35 {
+      count35 = signal(0);
+  
+      increment35() {
+        this.count35.update((count) => count + 1);
+      }
+    }

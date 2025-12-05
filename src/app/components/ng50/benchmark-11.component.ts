@@ -1,0 +1,51 @@
+
+  import { Component, signal } from '@angular/core';
+
+  import { BenchmarkNg11Child1 } from './benchmark-11-child-1.component';
+import { BenchmarkNg11Child2 } from './benchmark-11-child-2.component';
+import { BenchmarkNg11Child3 } from './benchmark-11-child-3.component';
+import { BenchmarkNg11Child4 } from './benchmark-11-child-4.component';
+import { BenchmarkNg11Child5 } from './benchmark-11-child-5.component';
+import { BenchmarkNg11Child6 } from './benchmark-11-child-6.component';  
+  
+    @Component({
+    imports: [
+      BenchmarkNg11Child1,
+BenchmarkNg11Child2,
+BenchmarkNg11Child3,
+BenchmarkNg11Child4,
+BenchmarkNg11Child5,
+BenchmarkNg11Child6
+    ],    
+      selector: 'benchmark-ng-11',
+      template: `<div class="benchmark-component">
+      <h3>Component 11</h3>
+      <button type="button" (click)="increment11()">
+        Count {{ count11() }}
+      </button>
+    </div>
+    
+    <benchmark-ng-11-child-1 />
+      <benchmark-ng-11-child-2 />
+      <benchmark-ng-11-child-3 />
+      <benchmark-ng-11-child-4 />
+      <benchmark-ng-11-child-5 />
+      <benchmark-ng-11-child-6 />
+    `,
+    styles: `
+    .benchmark-component {
+      padding: 1rem;
+      border: 1px solid #ccc;
+      margin: 0.5rem;
+      border-radius: 4px;
+    }
+    `,
+      standalone: true,
+    })
+    export class BenchmarkNg11 {
+      count11 = signal(0);
+  
+      increment11() {
+        this.count11.update((count) => count + 1);
+      }
+    }
