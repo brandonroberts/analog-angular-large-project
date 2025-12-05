@@ -29,10 +29,10 @@
           }
         },
         "build-ng": {
-          "builder": "@angular-devkit/build-angular:application",
+          "builder": "@angular/build:application",
           "options": {
             "outputPath": "dist/my-app",
-            "index": "index.html",
+            "index": "index.ng.html",
             "browser": "src/main.ts",
             "polyfills": [],
             "tsConfig": "tsconfig.app.json",
@@ -86,6 +86,23 @@
             },
             "production": {
               "buildTarget": "my-app:build:production"
+            }
+          }
+        },
+        "serve-ng": {
+          "builder": "@angular/build:dev-server",
+          "defaultConfiguration": "development",
+          "options": {
+            "buildTarget": "my-app:build-ng",
+            "port": 5173
+          },
+          "configurations": {
+            "development": {
+              "buildTarget": "my-app:build-ng:development",
+              "hmr": true
+            },
+            "production": {
+              "buildTarget": "my-app:build-ng:production"
             }
           }
         }
