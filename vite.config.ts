@@ -12,6 +12,9 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     mainFields: ['module'],
   },
+  server:{
+    hmr: false
+  },
   plugins: [
     analog({
       liveReload: false,
@@ -23,4 +26,7 @@ export default defineConfig(({ mode }) => ({
     //   build: true
     // })
   ],
+  experimental: {
+    bundledDev: true
+  }
 }));
