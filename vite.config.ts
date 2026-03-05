@@ -1,7 +1,8 @@
 /// <reference types="vitest" />
 
 import { defineConfig } from 'vite';
-import analog from '@analogjs/vite-plugin-angular';
+import analogAngular from '@analogjs/vite-plugin-angular';
+import { angular } from '@oxc-angular/vite';
 import inspect from 'vite-plugin-inspect';
 
 // https://vitejs.dev/config/
@@ -13,12 +14,8 @@ export default defineConfig(({ mode }) => ({
     mainFields: ['module'],
   },
   plugins: [
-    analog({
-      liveReload: false,
-      experimental: {
-        useAngularCompilationAPI: false
-      }
-    }),
+    // analogAngular(),
+    angular()
     // inspect({
     //   build: true
     // })

@@ -46,6 +46,7 @@
     "@angular/build": "^21.0.0",
     "@angular/cli": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
+    "@oxc-angular/vite": "^0.0.10",
     "jsdom": "^22.0.0",
     "tsx": "^4.19.2",
     "typescript": "~5.9.0",

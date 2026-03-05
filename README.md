@@ -1,6 +1,6 @@
-# analog-large-project
+# Analog Angular Application Builder + oxc Angular Vite Plugin
 
-This project was generated with [Analog](https://analogjs.org), the fullstack meta-framework for Angular.
+This is a test project with 50 pages and 10K total components.
 
 ## Setup
 
@@ -12,11 +12,14 @@ Run `npm start` for a dev server. Navigate to `http://localhost:5173/`. The appl
 
 ## Build
 
-Run `npm run build` to build the client/server project. The client build artifacts are located in the `dist/analog/public` directory. The server for the API build artifacts are located in the `dist/analog/server` directory.
+To run a build with the Angular CLI application builder: 
 
-## Community
+```sh
+npm run build-ng
+```
 
-- Visit and Star the [GitHub Repo](https://github.com/analogjs/analog)
-- Join the [Discord](https://chat.analogjs.org)
-- Follow us on [Twitter](https://twitter.com/analogjs)
-- Become a [Sponsor](https://github.com/sponsors/brandonroberts)
+To run a build with the Vite CLI + oxc Angular Vite Plugin: 
+
+```sh
+npm run build
+```
